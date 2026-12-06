@@ -8,11 +8,13 @@ export type Project = {
   stack: string[];
   repo: string;
   live?: string;
+  year: number;
 };
 
 export const projects: Project[] = [
   {
     slug: "smartcut",
+    year: 2025,
     name: "SmartCut",
     tagline: "AI image editor SaaS with credit-based billing",
     summary:
@@ -22,6 +24,7 @@ export const projects: Project[] = [
   },
   {
     slug: "liveflow",
+    year: 2025,
     name: "LiveFlow",
     tagline: "Browser-to-YouTube live streaming without WebRTC",
     summary:
@@ -31,15 +34,17 @@ export const projects: Project[] = [
   },
   {
     slug: "whispr",
+    year: 2025,
     name: "Whispr",
     tagline: "Anonymous messaging with AI-suggested prompts",
     summary:
-      "Anyone can send a message to a public profile, and owners can switch off incoming messages. Sign-up verifies email with a code sent through Resend. Message suggestions stream from GPT-4o on the edge runtime. Every input is validated with Zod.",
+      "Anyone can send a message to a public profile, and owners can switch off incoming messages. Sign-up sends a verification email through Resend, and sign-in is NextAuth credentials with bcrypt-hashed passwords. Message suggestions come from GPT-4o on the edge runtime.",
     stack: ["Next.js", "TypeScript", "NextAuth", "MongoDB", "Resend", "AI SDK"],
     repo: "https://github.com/krisshh-24/WhisprApp",
   },
   {
     slug: "git-critic",
+    year: 2025,
     name: "Git Critic",
     tagline: "Compare two GitHub profiles and get roasted",
     summary:
@@ -49,3 +54,5 @@ export const projects: Project[] = [
     live: "https://gitcritic.vercel.app",
   },
 ];
+
+export const projectSlugs = projects.map((p) => p.slug);
