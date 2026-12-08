@@ -28,3 +28,40 @@ This app must look designed, not generated. For any UI work:
 4. After UI changes, run an `impeccable` critique/audit on the touched surface and a `web-design-guidelines` review; fix findings before finishing.
 
 <!-- END:frontend-quality -->
+
+<!-- BEGIN:git-workflow -->
+
+## Branches, commits and pull requests
+
+`main` is always deployable. Nobody commits to it directly: every change goes through a pull request, and CI must pass before merging.
+
+### Branch names
+
+Use `<type>/<short-description>`, lowercase words joined by hyphens:
+
+| Type | For | Example |
+|---|---|---|
+| `feature/` | New sections, pages or behaviour | `feature/hero-section` |
+| `fix/` | Bugs and broken behaviour | `fix/safari-drift-overlay` |
+| `content/` | Copy and wording changes only | `content/wording-audit` |
+| `refactor/` | Code restructuring with no visible change | `refactor/terminal-commands` |
+| `chore/` | Dependencies, config, tooling, CI | `chore/upgrade-next` |
+| `docs/` | Documentation only | `docs/readme` |
+| `hotfix/` | Urgent fix for something live on `main` | `hotfix/contact-form-500` |
+
+CI rejects pull requests from branches that don't match `^(feature|fix|content|refactor|chore|docs|hotfix)/[a-z0-9][a-z0-9.-]*$`.
+
+**Agents:** work on the branch your workspace was created with. If you need a new branch, name it by this rule; never use generated names. One branch per task, so parallel agents never share one.
+
+### Commits
+
+Conventional Commits: `<type>: <summary>` in the imperative, e.g. `feat: add off-the-clock section`, `fix: hide drift overlay in Safari`. Types: `feat`, `fix`, `content`, `refactor`, `chore`, `docs`, `ci`, `perf`, `test`.
+
+Never add `Co-Authored-By` trailers or any AI attribution to commits or pull requests.
+
+### Pull requests
+
+- Title in the same format as a commit message.
+- Squash-merge into `main` with a clean message, then delete the branch.
+
+<!-- END:git-workflow -->
