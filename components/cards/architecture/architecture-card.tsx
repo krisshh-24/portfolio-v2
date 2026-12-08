@@ -205,7 +205,7 @@ function NodePanel({ id, onSelect }: { id: NodeId; onSelect: (id: NodeId) => voi
         ))}
       </ul>
 
-      <h5 className="mt-5 font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">Connections</h5>
+      <h5 className="mt-5 text-xs font-medium text-fg-subtle">Connections</h5>
       <ul className="mt-2 space-y-1">
         {connections.map((edge) => {
           const outgoing = edge.from === id;
@@ -230,7 +230,7 @@ function NodePanel({ id, onSelect }: { id: NodeId; onSelect: (id: NodeId) => voi
         })}
       </ul>
 
-      <h5 className="mt-5 font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">Files</h5>
+      <h5 className="mt-5 text-xs font-medium text-fg-subtle">Files</h5>
       <ul className="mt-2 space-y-0.5 font-mono text-xs text-fg-muted">
         {node.files.map((f) => (
           <li key={f} className="break-all">

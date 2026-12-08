@@ -15,8 +15,8 @@ export const profile = {
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const navItems = [
-  { href: "/#capabilities", label: "Capabilities" },
   { href: "/#work", label: "Work" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#capabilities", label: "How I build" },
   { href: "/#stack", label: "Stack" },
 ] as const;

@@ -12,19 +12,18 @@ export function Work() {
   return (
     <Section
       id="work"
-      index="02"
-      label="Selected work"
-      title="Things I've built."
-      description="Side projects across streaming, payments and AI. Each one has a case study covering how it works and what I'd change."
+      title={
+        <>
+          Things I&apos;ve built, <span className="text-fg-muted">from live video to paid AI tools.</span>
+        </>
+      }
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4 lg:pt-2">
-          <p className="font-mono text-xs text-fg-subtle">Featured · {featured.year}</p>
-          <h3 className="mt-3 text-xl font-semibold text-fg">{featured.name}</h3>
+          <h3 className="text-xl font-semibold text-fg">{featured.name}</h3>
           <p className="mt-1 text-md text-fg-muted">{featured.tagline}</p>
           <p className="mt-4 text-md text-fg-muted">
-            Go live and watch 100 ms chunks travel from the browser&apos;s MediaRecorder through
-            Socket.IO into FFmpeg&apos;s stdin, then end the stream to see the shutdown order.
+            Streams your webcam to YouTube straight from the browser. Press Go live to watch it work.
           </p>
           <div className="mt-5 flex flex-wrap gap-1.5">
             {featured.stack.map((s) => (
@@ -48,7 +47,7 @@ export function Work() {
       </div>
 
       <div className="mt-20 md:mt-24">
-        <h3 className="font-mono text-xs text-fg-subtle">All projects</h3>
+        <h3 className="text-md font-medium text-fg">All projects</h3>
         <ul className="mt-4 border-t border-line">
           {projects.map((project) => (
             <li key={project.slug} className="border-b border-line">

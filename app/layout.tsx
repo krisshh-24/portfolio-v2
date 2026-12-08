@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/site/site-footer";
+import { EasterEggs } from "@/components/site/easter-eggs";
 import { MotionProvider } from "@/components/site/motion-provider";
 import { SiteHeader } from "@/components/site/site-header";
 import { profile, siteUrl } from "@/content/profile";
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = `${profile.name} — ${profile.role}`;
+const title = `${profile.name} - ${profile.summary}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,10 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main id="main" className="flex-1 overflow-x-clip">
             {children}
           </main>
           <SiteFooter />
+          <EasterEggs />
         </MotionProvider>
       </body>
     </html>

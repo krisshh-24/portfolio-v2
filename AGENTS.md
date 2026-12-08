@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:frontend-quality -->
+
+## Frontend quality gate
+
+This app must look designed, not generated. For any UI work:
+
+1. Load the `frontend-design` skill before starting; follow its plan-first process for new surfaces or significant visual changes.
+2. Use `better-ui` for exact radius, shadow, icon, and hover values, and the `motion` skill for animation.
+3. For React implementation, follow `vercel-react-best-practices` and `vercel-composition-patterns`.
+4. After UI changes, run an `impeccable` critique/audit on the touched surface and a `web-design-guidelines` review; fix findings before finishing.
+
+<!-- END:frontend-quality -->

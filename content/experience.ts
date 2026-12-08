@@ -15,3 +15,9 @@ export const experience = [
     ],
   },
 ] as const;
+
+export const education = {
+  school: "Birla Institute of Technology, Mesra",
+  degree: "B.Tech in Computer Science",
+  period: "2022 – 2026",
+};

@@ -67,10 +67,7 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
     <>
       <header className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-8">
-          <p className="font-mono text-xs text-fg-subtle">
-            Case study · {study.type}
-          </p>
-          <h1 className="mt-4 text-display font-semibold text-fg">{project.name}</h1>
+          <h1 className="text-display font-semibold text-fg">{project.name}</h1>
           <p className="mt-3 text-lg text-fg-muted">{project.tagline}</p>
           <div className="mt-8 space-y-4">
             {study.overview.map((p) => (
@@ -82,6 +79,7 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
         </div>
 
         <dl className="grid content-start gap-5 border-t border-line pt-6 text-sm lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-2 lg:pl-8">
+          <Meta label="Type">{study.type}</Meta>
           <Meta label="Year">{project.year}</Meta>
           <Meta label="Stack">
             <span className="flex flex-wrap gap-1.5">
@@ -146,7 +144,7 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
           className="group flex items-center justify-between gap-6 rounded-md"
         >
           <span>
-            <span className="block font-mono text-xs text-fg-subtle">Next project</span>
+            <span className="block text-sm text-fg-subtle">Next project</span>
             <span className="mt-1 block text-xl font-semibold text-fg">{next.name}</span>
             <span className="block text-sm text-fg-muted">{next.tagline}</span>
           </span>
@@ -186,7 +184,7 @@ function SubHeading({ id, children }: { id: string; children: ReactNode }) {
 function Meta({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">{label}</dt>
+      <dt className="text-xs font-medium text-fg-subtle">{label}</dt>
       <dd className="mt-1.5 text-fg">{children}</dd>
     </div>
   );

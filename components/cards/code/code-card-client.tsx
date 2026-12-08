@@ -91,13 +91,13 @@ export function CodeCardClient({ examples }: { examples: CodeExample[] }) {
           </div>
 
           <div
-            className="code-block max-h-[22rem] overflow-auto overscroll-contain"
+            className="code-block max-h-[22rem] overflow-auto overscroll-contain bg-canvas"
             style={{ "--line-start": example.lineStart - 1 } as CSSProperties}
             dangerouslySetInnerHTML={{ __html: example.html }}
           />
 
           <div className="border-t border-line bg-canvas/40 px-4 py-4">
-            <p className="font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">
+            <p className="text-xs font-medium text-fg-subtle">
               {outputTitles[example.id]}
             </p>
             <div className="mt-3">{outputs[example.id]}</div>
@@ -301,9 +301,9 @@ function JsonEntries({
             <span className="text-fg-subtle">{"}"}</span>
           </>
         ) : typeof v === "number" ? (
-          <span className="text-[#e3c57a]">{v}</span>
+          <span className="text-[#f0d38c]">{v}</span>
         ) : (
-          <span className="text-[#9fd4b4]">&quot;{String(v)}&quot;</span>
+          <span className="text-[#aee3c4]">&quot;{String(v)}&quot;</span>
         )}
       </span>
     );

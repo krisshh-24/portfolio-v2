@@ -164,13 +164,13 @@ export function TransformPlayground() {
 
         <div className="min-w-0 space-y-4 px-4 py-5 md:px-6">
           <div>
-            <p className="font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">Config</p>
-            <pre className="mt-2 overflow-x-auto rounded-md border border-line bg-canvas/60 px-3 py-2 font-mono text-xs leading-5 text-fg-muted">
+            <p className="text-xs font-medium text-fg-subtle">Config</p>
+            <pre className="mt-2 overflow-x-auto rounded-md border border-line bg-canvas/60 px-3 py-2 font-mono text-xs leading-5 text-code">
               {JSON.stringify(config, null, 2)}
             </pre>
           </div>
           <div>
-            <p className="font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">Delivery URL</p>
+            <p className="text-xs font-medium text-fg-subtle">Delivery URL</p>
             <p className="mt-2 rounded-md border border-line bg-canvas/60 px-3 py-2 font-mono text-xs leading-5 break-all text-fg-subtle">
               res.cloudinary.com/&lt;cloud&gt;/image/upload/
               <span className="rounded-[3px] bg-accent-soft px-0.5 text-fg">{segment}</span>

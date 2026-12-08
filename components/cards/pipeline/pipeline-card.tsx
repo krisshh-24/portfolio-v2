@@ -171,7 +171,7 @@ export function PipelineCard() {
                 </p>
               ) : null}
             </div>
-            <pre className="min-w-0 overflow-x-auto rounded-md border border-line bg-canvas/60 px-3 py-2.5 font-mono text-xs leading-5 text-fg-muted">
+            <pre className="min-w-0 overflow-x-auto rounded-md border border-line bg-canvas/60 px-3 py-2.5 font-mono text-xs leading-5 text-code">
               {stage.config}
             </pre>
           </motion.div>

@@ -24,6 +24,8 @@
   --color-fg: #f7f8f8;
   --color-fg-muted: #8a8f98;
   --color-fg-subtle: #62666d;
+  /* Plain code text: matches the highlighter's default foreground. */
+  --color-code: #dcdfe3;
 
   /* One accent, used for focus and selection only. */
   --color-accent: #7c7ff2;
@@ -66,6 +68,8 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
   --radius-full: 9999px;
 
   /* Motion */
@@ -81,6 +85,19 @@
 /* ------------------------------------------------------------------ */
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
+
+/* Hero grid glow. Plain variables (not @theme) because they're only read from
+   inline styles, which Tailwind doesn't scan. Swap these for a different mood. */
+:root {
+  --color-glow: #3730a3;
+  --color-glow-hot: #7c75f5;
+}
+
+/* Easter egg: `theme red` or the Konami code. */
+:root[data-glow="red"] {
+  --color-glow: #7f1d1d;
+  --color-glow-hot: #f04444;
+}
 
 @layer base {
   :root {
@@ -241,8 +258,7 @@
   width: 3.25rem;
   padding-right: 1.25rem;
   text-align: right;
-  color: var(--color-fg-subtle);
-  opacity: 0.55;
+  color: #5d6168; /* ~3:1 on the card: readable, but quieter than code */
   user-select: none;
 }
 
@@ -260,4 +276,27 @@
 
 .edge-flow-reverse {
   animation-direction: reverse;
+}
+
+/* ------------------------------------------------------------------ */
+/* Drift: the page fades back while an idle visitor is in "Off the    */
+/* clock". Slow to leave, instant to return.                          */
+/* ------------------------------------------------------------------ */
+
+body > header,
+main,
+body > footer {
+  transition:
+    opacity 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
+}
+
+:root[data-drift] body > header,
+:root[data-drift] main,
+:root[data-drift] body > footer {
+  opacity: 0.12;
+  filter: blur(3px);
+  transition:
+    opacity 2.4s var(--ease-in-out),
+    filter 2.4s var(--ease-in-out);
 }

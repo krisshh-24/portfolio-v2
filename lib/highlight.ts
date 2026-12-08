@@ -4,44 +4,44 @@ import { createHighlighter, type ThemeRegistration } from "shiki";
 
 export type CodeLang = "javascript" | "typescript" | "yaml";
 
-// Muted palette matched to the site tokens: colour separates token kinds
-// without competing with the UI around it.
+// Desaturated palette matched to the site tokens. Every token clears WCAG AA
+// (4.5:1) against the card surface; comments sit lowest at about 5.6:1.
 const theme: ThemeRegistration = {
   name: "portfolio",
   type: "dark",
-  colors: { "editor.background": "#00000000", "editor.foreground": "#c9ccd1" },
+  colors: { "editor.background": "#00000000", "editor.foreground": "#dcdfe3" },
   tokenColors: [
-    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#5c6068" } },
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#868b94" } },
     {
       scope: ["keyword", "storage", "storage.type", "keyword.operator.new", "keyword.control"],
-      settings: { foreground: "#a5a8f7" },
+      settings: { foreground: "#b8baff" },
     },
-    { scope: ["keyword.operator"], settings: { foreground: "#8a8f98" } },
+    { scope: ["keyword.operator"], settings: { foreground: "#a3a8b0" } },
     {
       scope: ["string", "string.template", "punctuation.definition.string"],
-      settings: { foreground: "#9fd4b4" },
+      settings: { foreground: "#aee3c4" },
     },
     {
       scope: ["constant.numeric", "constant.language", "constant.character"],
-      settings: { foreground: "#e3c57a" },
+      settings: { foreground: "#f0d38c" },
     },
     {
       scope: ["entity.name.function", "support.function", "meta.function-call"],
-      settings: { foreground: "#eef0f2" },
+      settings: { foreground: "#f7f8f8" },
     },
     {
       scope: ["entity.name.type", "support.class", "entity.name.class", "support.type"],
-      settings: { foreground: "#8fc8e8" },
+      settings: { foreground: "#a3d6f2" },
     },
     {
       scope: ["variable.other.property", "support.variable.property", "meta.object-literal.key"],
-      settings: { foreground: "#c9ccd1" },
+      settings: { foreground: "#dcdfe3" },
     },
-    { scope: ["entity.name.tag", "entity.other.attribute-name"], settings: { foreground: "#a5a8f7" } },
-    { scope: ["punctuation", "meta.brace"], settings: { foreground: "#7d828a" } },
+    { scope: ["entity.name.tag", "entity.other.attribute-name"], settings: { foreground: "#b8baff" } },
+    { scope: ["punctuation", "meta.brace"], settings: { foreground: "#9ca1a9" } },
     {
       scope: ["punctuation.definition.template-expression", "punctuation.section.embedded"],
-      settings: { foreground: "#a5a8f7" },
+      settings: { foreground: "#b8baff" },
     },
   ],
 };

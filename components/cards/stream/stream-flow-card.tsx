@@ -254,7 +254,7 @@ export function StreamFlowCard() {
         </div>
 
         <div className="min-w-0 px-4 py-4 md:px-6">
-          <p className="font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">Event log</p>
+          <p className="text-xs font-medium text-fg-subtle">Event log</p>
           <ol
             ref={logRef}
             aria-live="polite"
