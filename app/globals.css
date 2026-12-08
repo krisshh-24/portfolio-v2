@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Colour: neutral surfaces, separated by hairlines rather than shadows. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-canvas: #08090a;
+  --color-surface-1: #0f1011;
+  --color-surface-2: #151618;
+  --color-surface-3: #1c1d20;
+
+  --color-line: rgb(255 255 255 / 0.06);
+  --color-line-strong: rgb(255 255 255 / 0.1);
+  --color-line-bright: rgb(255 255 255 / 0.16);
+
+  --color-fg: #f7f8f8;
+  --color-fg-muted: #8a8f98;
+  --color-fg-subtle: #62666d;
+  /* Plain code text: matches the highlighter's default foreground. */
+  --color-code: #dcdfe3;
+
+  /* One accent, used for focus and selection only. */
+  --color-accent: #7c7ff2;
+  --color-accent-soft: rgb(124 127 242 / 0.16);
+
+  /* Status colours: pipeline stages, terminal output, form feedback. */
+  --color-ok: #4cb782;
+  --color-warn: #f2c94c;
+  --color-err: #eb5757;
+
+  /* Type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-*: initial;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-md: 0.875rem;
+  --text-md--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2.125rem;
+  --text-xl--letter-spacing: -0.02em;
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 2.5rem);
+  --text-2xl--line-height: 1.1;
+  --text-2xl--letter-spacing: -0.025em;
+  --text-display: clamp(2.25rem, 1.3rem + 3.8vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.032em;
+
+  /* Radii: small, never pill-shaped cards. */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  --container-content: 75rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+/* Hero grid glow. Plain variables (not @theme) because they're only read from
+   inline styles, which Tailwind doesn't scan. Swap these for a different mood. */
+:root {
+  --color-glow: #3730a3;
+  --color-glow-hot: #7c75f5;
+}
+
+/* Easter egg: `theme red` or the Konami code. */
+:root[data-glow="red"] {
+  --color-glow: #7f1d1d;
+  --color-glow-hot: #f04444;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-height: 3.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    /* Inter alternates: open digits, single-storey a off, distinct l/I. */
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-color: var(--color-surface-3) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Site header: gains a hairline and backdrop once the page scrolls.  */
+/* Pure CSS via scroll-driven animations; static fallback elsewhere.  */
+/* ------------------------------------------------------------------ */
+
+@utility header-scroll {
+  border-bottom: 1px solid var(--color-line);
+  background-color: rgb(8 9 10 / 0.8);
+  backdrop-filter: blur(12px) saturate(1.4);
+
+  @supports (animation-timeline: scroll()) {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    backdrop-filter: none;
+    animation: header-solidify linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+}
+
+@keyframes header-solidify {
+  to {
+    border-bottom-color: var(--color-line);
+    background-color: rgb(8 9 10 / 0.8);
+    backdrop-filter: blur(12px) saturate(1.4);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Card spotlight: a pointer-following highlight on the border only.  */
+/* ------------------------------------------------------------------ */
+
+.card-spotlight {
+  padding: 1px;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (hover: none) {
+  .card-spotlight {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Highlighted code (Shiki output)                                     */
+/* ------------------------------------------------------------------ */
+
+.code-block pre {
+  margin: 0;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.375rem;
+  tab-size: 2;
+  outline-offset: -2px;
+}
+
+.code-block code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  counter-reset: line var(--line-start, 0);
+}
+
+.code-block .line {
+  display: inline-block;
+  min-width: 100%;
+  padding-right: 1.25rem;
+}
+
+.code-block .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3.25rem;
+  padding-right: 1.25rem;
+  text-align: right;
+  color: #5d6168; /* ~3:1 on the card: readable, but quieter than code */
+  user-select: none;
+}
+
+/* Pipeline and architecture: dashes that travel along an active edge. */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.edge-flow {
+  stroke-dasharray: 4 4;
+  animation: dash-flow 0.8s linear infinite;
+}
+
+.edge-flow-reverse {
+  animation-direction: reverse;
+}
+
+/* ------------------------------------------------------------------ */
+/* Drift: the page fades back while an idle visitor is in "Off the    */
+/* clock". Slow to leave, instant to return.                          */
+/* ------------------------------------------------------------------ */
+
+body > header,
+main,
+body > footer {
+  transition:
+    opacity 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
+}
+
+:root[data-drift] body > header,
+:root[data-drift] main,
+:root[data-drift] body > footer {
+  opacity: 0.12;
+  filter: blur(3px);
+  transition:
+    opacity 2.4s var(--ease-in-out),
+    filter 2.4s var(--ease-in-out);
+}
